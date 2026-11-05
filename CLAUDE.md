@@ -1,0 +1,31 @@
+# LamokCast
+
+Class data science project (CRISP-DM): forecast weekly dengue cases per Philippine region 2–4 weeks ahead from lagged weather. The audience is a class presentation, so keep notebooks simple and traditional (Kaggle-style), with short plain explanations.
+
+## Sources of truth
+- [SPEC.md](SPEC.md): project spec
+- [README.md](README.md): data files and sources, run order, folder layout
+- [PROGRESS.md](PROGRESS.md): update when a task finishes
+- [HANDOFF.md](HANDOFF.md): read at session start
+
+## Tech stack
+Python 3.12 in `.venv`: pandas, matplotlib/seaborn, statsmodels, scikit-learn, xgboost, streamlit (see `requirements.txt`). Weather comes from the free NASA POWER API. Nothing costs money or auto-deploys.
+
+## Commands (from project root)
+- Install: `python -m venv .venv` then `.venv/Scripts/python -m pip install -r requirements.txt`
+- Weather: `.venv/Scripts/python src/fetch_weather.py` (skips the download if `data/raw/weather_daily.csv` exists)
+- Run the EDA notebook: `cd notebooks && ../.venv/Scripts/jupyter nbconvert --to notebook --execute --inplace 01_eda.ipynb`
+
+## Rules
+- Data cleaning lives in `notebooks/01_eda.ipynb`, visible for the presentation. Don't add a parallel cleaning script.
+- Region names and weather points live only in `src/regions.py`. Import them from there.
+- `data/raw` is committed (small, public, shared with groupmates); `data/processed` is generated and not in git. Note new raw files and their sources in README.
+- Shared repo with groupmates (private, github.com/OrcaDS/LamokCast): work on branches + pull requests, never commit to `main`.
+- Downloaded files are untrusted. Read them with `python -I`.
+
+## Gotchas
+- The main regional data is DOH province-level weekly data summed to regions. The Mendeley datasets in the spec are national-only (cross-check only).
+- The raw case CSV's row 1 is HXL tags. Drop it before converting types.
+- Region labels in the raw data are inconsistent, and "REGION VII-EASTERN VISAYAS" is really Region VIII.
+- Don't use COVID-era data (from Mar 2020) as a normal test period; reported cases are about 23% of normal.
+- Use `-X utf8` when printing notebook output to the Windows console.
