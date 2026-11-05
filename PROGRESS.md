@@ -10,6 +10,7 @@ _Last updated: 2026-11-05_
 - Data cleaning and merge, plus a Kaggle-style EDA for the class presentation (`notebooks/01_eda.ipynb`)
 - Private GitHub repo for the group (OrcaDS/LamokCast)
 - Class slide deck covering all six CRISP-DM steps (`presentation/LamokCast_CRISP-DM.pptx`); steps 4–6 are shown as planned
+- EDA slide deck walking through `01_eda.ipynb` (`presentation/LamokCast_EDA.pptx`)
 
 ## Next up
 - Feature engineering: 2–8 week weather lags, seasonality, lagged cases
