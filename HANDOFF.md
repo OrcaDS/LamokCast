@@ -1,6 +1,6 @@
 # Handoff
 
-**Date:** 2026-11-05 · **Last commit:** see `git log` on on branch `add-class-deck` (pushed; PR #2 open). `main` is at `6278419` (PR #1 merged).
+**Date:** 2026-11-05 · **Last commit:** see `git log` on branch `add-class-deck` (pushed; PR #2 open). `main` is at `6278419` (PR #1 merged).
 
 ## Goal
 LamokCast, a class data science project following CRISP-DM: forecast weekly dengue cases per Philippine region 2–4 weeks ahead from lagged weather. Full spec: [SPEC.md](SPEC.md). Done so far: Business Understanding, Data Understanding (EDA), the cleaning part of Data Preparation, and two class slide decks.
