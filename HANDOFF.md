@@ -1,6 +1,6 @@
 # Handoff
 
-**Date:** 2026-11-05 · **Last commit:** `ecd192a` "Add EDA slide deck" on branch `add-class-deck` (pushed; PR #2 open). `main` is at `6278419` (PR #1 merged).
+**Date:** 2026-11-05 · **Last commit:** see `git log` on on branch `add-class-deck` (pushed; PR #2 open). `main` is at `6278419` (PR #1 merged).
 
 ## Goal
 LamokCast, a class data science project following CRISP-DM: forecast weekly dengue cases per Philippine region 2–4 weeks ahead from lagged weather. Full spec: [SPEC.md](SPEC.md). Done so far: Business Understanding, Data Understanding (EDA), the cleaning part of Data Preparation, and two class slide decks.
@@ -14,7 +14,7 @@ LamokCast, a class data science project following CRISP-DM: forecast weekly deng
 
 ## Current state
 - **Works:** both decks build, pass the pptx skill's `validate.py`, and were visually checked.
-- **Uncommitted:** `presentation/build/` holds the deck build scripts (`build_deck.js`, `eda_body.js`, `eda_data.json`, `package.json`), plus this HANDOFF.md. The working copy is on branch `add-class-deck`.
+- **Committed in PR #2:** the EDA deck, the deck build scripts in `presentation/build/`, and these handoff notes. The working copy is on branch `add-class-deck`.
 - **Not started:** lag features, modeling, evaluation, the Streamlit app (`app/` is empty).
 
 ## Decisions and why
@@ -28,17 +28,16 @@ LamokCast, a class data science project following CRISP-DM: forecast weekly deng
 
 ## Next steps (ordered)
 1. User merges PR #2 (EDA deck). Then `git checkout main && git pull`.
-2. Decide whether to commit `presentation/build/` (lets groupmates rebuild the decks) or delete it.
-3. Data Preparation for modeling in `notebooks/02_*.ipynb`:
+2. Data Preparation for modeling in `notebooks/02_*.ipynb`:
    - weather lags at 2–8 weeks
    - 4-week rolling rain
    - week of year
    - lagged cases (at least as far back as the forecast horizon)
    - target `log1p(cases)`
-4. Splits: train 2016–2018, test 2019; report 2020 separately.
-5. Models: baseline, SARIMA, Random Forest, XGBoost. Measure MAE and RMSE, plus outbreak weeks caught (above the region's 2016–2018 90th percentile).
-6. Streamlit dashboard in `app/`.
-7. Once results exist, update the CRISP-DM deck's "Planned" slides 10–13.
+3. Splits: train 2016–2018, test 2019; report 2020 separately.
+4. Models: baseline, SARIMA, Random Forest, XGBoost. Measure MAE and RMSE, plus outbreak weeks caught (above the region's 2016–2018 90th percentile).
+5. Streamlit dashboard in `app/`.
+6. Once results exist, update the CRISP-DM deck's "Planned" slides 10–13.
 
 ## Gotchas
 - Raw case CSV row 1 is HXL tags. Drop it.

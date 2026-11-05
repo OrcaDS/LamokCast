@@ -13,7 +13,7 @@ _Last updated: 2026-11-05_
 - EDA slide deck walking through `01_eda.ipynb` (`presentation/LamokCast_EDA.pptx`)
 
 ## Next up
-- Merge PR #2 (EDA deck); decide whether to commit the deck build scripts in `presentation/build/`
+- Merge PR #2 (EDA deck)
 - Feature engineering: 2–8 week weather lags, seasonality, lagged cases
 - Train/test split (train 2016–2018, test 2019; 2020 separate)
 - Models: baseline, SARIMA, Random Forest, XGBoost, plus evaluation (MAE/RMSE, outbreak weeks)
