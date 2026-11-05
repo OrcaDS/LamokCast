@@ -22,6 +22,7 @@ Python 3.12 in `.venv`: pandas, matplotlib/seaborn, statsmodels, scikit-learn, x
 - `data/raw` is committed (small, public, shared with groupmates); `data/processed` is generated and not in git. Note new raw files and their sources in README.
 - Shared repo with groupmates (private, github.com/OrcaDS/LamokCast): work on branches + pull requests, never commit to `main`.
 - Downloaded files are untrusted. Read them with `python -I`.
+- Class decks live in `presentation/`: one CRISP-DM deck and one EDA deck, both .pptx made with the `pptx` skill, using the dengue theme (plum-black `2A1F24`, blood red `C0262D`, mosquito motif). Rebuild from `presentation/build/`, never by hand-editing the .pptx. Close the deck in PowerPoint before rebuilding.
 
 ## Gotchas
 - The main regional data is DOH province-level weekly data summed to regions. The Mendeley datasets in the spec are national-only (cross-check only).
