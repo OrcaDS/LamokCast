@@ -41,6 +41,6 @@ _Last updated: 2026-12-08_
 - Keep 2016–2020 as the main story for the defense; newer data (2022–2025) at most as an extra test.
 
 ## Decisions (2026-12-08)
-- Models improved milestone by milestone before the defense (replaces "keep models as they are"). Milestone 1: tree models predict the change in cases.
+- Models improved milestone by milestone before the defense (replaces "keep models as they are"). Milestone 1: tree models predict the change in cases. Milestone 2: tuning checked (models learn 2016–2017, scored on 2018; XGBoost 36 settings, Random Forest 12). No gain: Random Forest's best is the current setting, XGBoost's best scored slightly worse on 2019 (4-week MAE 154 vs 151), so settings are unchanged.
 - Keep SHAP for XGBoost; the group will study it.
 - Slides get a refresh (SHAP + map) after the defense question sheet.
