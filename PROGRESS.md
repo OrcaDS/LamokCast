@@ -19,13 +19,13 @@ _Last updated: 2026-12-08_
 - Streamlit dashboard (`app/app.py`): region-boundary risk heatmap per week (forecast as % of outbreak line), region forecast chart vs baseline, model score table; choose model, horizon and period
 - Dashboard: new "About the data" tab (why dengue, dataset profile, SHAP feature contributions for XGBoost) and an animated risk map (play button, colours fade week to week, region bars, time-series chart with a moving week marker; click a region to see its own series). SHAP at 4 weeks ahead: past cases 61%, weather 25% (rain 11, temperature 9, humidity 5), season 9%, region 6%. Notebook 03 now also saves `app/shap_importance.csv`, `app/national_weekly.csv`, `app/data_profile.csv`. Also a "Features the models use, and why" table. Models unchanged (the user chose not to tune them). PR #5 merged.
 - Random Forest and XGBoost now predict the **change** in log cases from the latest known week (no ceiling at training highs). 2019, 4 weeks ahead: XGBoost MAE 151 (was 195; baseline 238), caught 262 of 341 (was 232), 39 false alarms. Tree models now beat the baseline at 2 weeks too (MAE 118 vs 143). National peak forecast 2 weeks after the real one (baseline: 4). SHAP at 4 weeks: past cases 34%, weather 39%, season 20%.
-- Defense question sheet (Claude Doc, uses the new numbers): https://claude.ai/artifact/WeN7t44BqGs1Qi7AJSnZnF
+- Defense question sheet, main copy in Google Docs: https://docs.google.com/document/d/1v8-Brqb_p_jLXfvb5DDcHo-4mspCRUZFuA_jfdB5Ous/edit (older Claude Doc copy, not synced: https://claude.ai/artifact/WeN7t44BqGs1Qi7AJSnZnF)
 - Explainer page for 03_models: https://claude.ai/artifact/2VMyYaj4vWf3erAhppTkMy
 - Prepared the dashboard for Streamlit Community Cloud: forecasts live in `app/predictions.csv` (committed), `app/requirements.txt` for the cloud build (PRs #3 and #4 merged)
 
 ## Next up
-- Confirm the deployed Streamlit app works after PR #5 and share the link with the group
-- Update both slide decks with the SHAP chart and an animated-map screenshot
+- Push `predict-change` and open a PR (ask first); after merge, confirm the deployed app shows the new models and share the link
+- Update both slide decks with the new numbers, SHAP chart and an animated-map screenshot
 - Optional: test the trained models on 2022–2025 regional data (UPRI-NOAH dataset), only if time allows
 
 ## Decisions (2026-12-07)
@@ -44,3 +44,5 @@ _Last updated: 2026-12-08_
 - Models improved milestone by milestone before the defense (replaces "keep models as they are"). Milestone 1: tree models predict the change in cases. Milestone 2: tuning checked (models learn 2016–2017, scored on 2018; XGBoost 36 settings, Random Forest 12). No gain: Random Forest's best is the current setting, XGBoost's best scored slightly worse on 2019 (4-week MAE 154 vs 151), so settings are unchanged.
 - Keep SHAP for XGBoost; the group will study it.
 - Slides get a refresh (SHAP + map) after the defense question sheet.
+- Model changes are finished: no more tweaks before the defense (user's call after the tuning and national-cases tests).
+- The Google Doc is the main copy of the question sheet.

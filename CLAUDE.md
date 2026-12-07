@@ -32,5 +32,5 @@ Python 3.12 in `.venv`: pandas, matplotlib/seaborn, statsmodels, scikit-learn, x
 - Don't use COVID-era data (from Mar 2020) as a normal test period; reported cases are about 23% of normal.
 - Use `-X utf8` when printing notebook output to the Windows console.
 - Map outlines are current (2024+) boundaries: the Negros Island Region is split back into Regions VI and VII in `app/app.py` to match 2016–2020 data.
-- Tree models can't forecast above their training highs; the 2019 peak was 2.5x the 2016–2018 maximum.
+- Tree models can't forecast above their training highs (the 2019 peak was 2.5x the 2016–2018 maximum), so Random Forest and XGBoost predict the change in log cases from `cases_lag{h}`, not the level. Keep it that way.
 - The risk map is a Streamlit custom component (`app/risk_map.js`, `app/risk_map.css`): all weeks go to the browser so colours fade without reruns. `shap` is notebook-only; keep it out of `app/requirements.txt`.
