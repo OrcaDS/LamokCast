@@ -18,8 +18,10 @@ _Last updated: 2026-12-07_
 - Models and evaluation (`notebooks/03_models.ipynb` -> `data/processed/predictions.csv`): baseline, SARIMA, Random Forest, XGBoost at 2/3/4 weeks ahead. 2019 at 4 weeks: XGBoost MAE 195 vs baseline 238, 34 vs 91 false alarms, but caught 232 vs 255 of 341 outbreak weeks (tree models can't forecast above training highs, and 2019 was a record). At 2 weeks the baseline is as good as anything.
 - Streamlit dashboard (`app/app.py`): risk map per week, region forecast chart vs baseline, model score table; choose model, horizon and period
 - Explainer page for 03_models: https://claude.ai/artifact/2VMyYaj4vWf3erAhppTkMy
+- Prepared the dashboard for Streamlit Community Cloud: forecasts live in `app/predictions.csv` (committed), `app/requirements.txt` for the cloud build
 
 ## Next up
+- Deploy on share.streamlit.io (main, `app/app.py`) and share the link with the group
 - Prepare for the defense on 2026-12-11
 
 ## Decisions (2026-12-07)

@@ -29,8 +29,8 @@ Use Python 3.12 (the versions in `requirements.txt` are tested on it).
 python src/fetch_weather.py              # NASA POWER daily weather, one city per region
 jupyter notebook notebooks/01_eda.ipynb  # cleaning + merge (saves data/processed/), then EDA
 jupyter notebook notebooks/02_features.ipynb  # lag features + split (saves features.csv)
-jupyter notebook notebooks/03_models.ipynb    # 4 models + scores (saves predictions.csv, ~3 min)
-streamlit run app/app.py                      # dashboard in the browser (needs predictions.csv)
+jupyter notebook notebooks/03_models.ipynb    # 4 models + scores (saves app/predictions.csv, ~3 min)
+streamlit run app/app.py                      # dashboard in the browser
 ```
 
 ## Data

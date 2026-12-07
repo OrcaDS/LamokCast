@@ -15,7 +15,7 @@ Python 3.12 in `.venv`: pandas, matplotlib/seaborn, statsmodels, scikit-learn, x
 - Install: `python -m venv .venv` then `.venv/Scripts/python -m pip install -r requirements.txt`
 - Weather: `.venv/Scripts/python src/fetch_weather.py` (skips the download if `data/raw/weather_daily.csv` exists)
 - Run a notebook (01_eda, 02_features, 03_models in order): `cd notebooks && ../.venv/Scripts/jupyter nbconvert --to notebook --execute --inplace 01_eda.ipynb`
-- Dashboard: `.venv/Scripts/streamlit run app/app.py` (reads `data/processed/predictions.csv`)
+- Dashboard: `.venv/Scripts/streamlit run app/app.py` (reads `app/predictions.csv`, committed so Streamlit Community Cloud can run it; rerun notebook 03 and commit it when models change). Deployed manually from `main` on share.streamlit.io; `app/requirements.txt` lists only the dashboard's packages
 
 ## Rules
 - Data cleaning lives in `notebooks/01_eda.ipynb`, visible for the presentation. Don't add a parallel cleaning script.
