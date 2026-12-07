@@ -11,6 +11,9 @@ _Last updated: 2026-12-07_
 - Private GitHub repo for the group (OrcaDS/LamokCast)
 - Class slide deck covering all six CRISP-DM steps (`presentation/LamokCast_CRISP-DM.pptx`); steps 4–6 are shown as planned
 - EDA slide deck walking through `01_eda.ipynb` (`presentation/LamokCast_EDA.pptx`)
+- Class presentation delivered (both decks)
+- Reviewed two studies Kiel shared (dengue/elevation PLOS 2026: useful; Quezon City water access 2022: background only)
+- Profiled the processed dataset: all data needed for modeling is in hand
 
 ## Next up
 - Feature engineering (`notebooks/02_features.ipynb`): 2–8 week weather lags, 4-week rain, week of year, lagged cases, distance from 29 °C, target `log1p(cases)`
