@@ -3,6 +3,7 @@
 Run from the project root:  .venv/Scripts/streamlit run app/app.py
 Reads data/processed/predictions.csv (made by notebooks/03_models.ipynb).
 """
+import json
 import sys
 from pathlib import Path
 
@@ -14,10 +15,9 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "src"))
-from regions import REGION_POINTS  # noqa: E402
+from regions import REGION_PSGC  # noqa: E402
 
 RED, PLUM, GRAY, BLUE = "#C0262D", "#2A1F24", "#9a8f94", "#2f63e0"
-LEVELS = {"Outbreak": RED, "Watch": "#e8a33d", "Normal": "#5b9c7a"}
 MODELS = ["XGBoost", "Random Forest", "SARIMA", "Baseline"]
 PERIODS = {"2019 (test year)": "test", "2020 – Jan 2021 (COVID, check only)": "2020+"}
 
@@ -29,10 +29,37 @@ def load():
     p = pd.read_csv(ROOT / "data/processed/predictions.csv", parse_dates=["date"])
     ratio = p["predicted"] / p["threshold"]
     p["level"] = np.select([ratio >= 1, ratio >= 0.7], ["Outbreak", "Watch"], "Normal")
+    p["pct_of_line"] = 100 * ratio
     return p
 
 
+@st.cache_data
+def load_outlines():
+    """Region outlines as they were in 2016–2020: the 2024 Negros Island Region goes back to VI and VII."""
+    geo = ROOT / "data/raw/boundaries"
+    country = json.loads((geo / "ph_regions.json").read_text(encoding="utf8"))
+    nir = json.loads((geo / "ph_nir_provinces.json").read_text(encoding="utf8"))
+    by_code = {code: region for region, code in REGION_PSGC.items()}
+    polygons = {region: [] for region in REGION_PSGC}
+
+    def add(region, geometry):
+        c = geometry["coordinates"]
+        polygons[region] += c if geometry["type"] == "MultiPolygon" else [c]
+
+    for f in country["features"]:
+        if f["properties"]["adm1_psgc"] in by_code:
+            add(by_code[f["properties"]["adm1_psgc"]], f["geometry"])
+    for f in nir["features"]:
+        add("Region VI" if f["properties"]["adm2_en"] == "Negros Occidental" else "Region VII", f["geometry"])
+
+    assert all(polygons.values()), "a region has no outline"
+    return {"type": "FeatureCollection", "features": [
+        {"type": "Feature", "id": r, "properties": {}, "geometry": {"type": "MultiPolygon", "coordinates": c}}
+        for r, c in polygons.items()]}
+
+
 pred = load()
+outlines = load_outlines()
 
 # ---- Sidebar -------------------------------------------------------------
 st.sidebar.title("🦟 LamokCast")
@@ -59,10 +86,7 @@ with tab_map:
     default = max(dates, key=lambda d: view.loc[view["date"].dt.date == d, "predicted"].sum())
     week = st.select_slider("Week (ending Sunday)", options=dates, value=default,
                             format_func=lambda d: d.strftime("%d %b %Y"))
-    wk = view[view["date"].dt.date == week].copy()
-    wk["lat"] = wk["region"].map(lambda r: REGION_POINTS[r][1])
-    wk["lon"] = wk["region"].map(lambda r: REGION_POINTS[r][2])
-    wk["city"] = wk["region"].map(lambda r: REGION_POINTS[r][0])
+    wk = view[view["date"].dt.date == week]
 
     c1, c2, c3 = st.columns(3)
     c1.metric("Regions forecast in outbreak", f"{(wk['level'] == 'Outbreak').sum()} of {len(wk)}")
@@ -71,23 +95,30 @@ with tab_map:
 
     left, right = st.columns([3, 2])
     with left:
-        fig = px.scatter_map(
-            wk, lat="lat", lon="lon", size="predicted", color="level", color_discrete_map=LEVELS,
-            category_orders={"level": list(LEVELS)}, size_max=45, zoom=4.3, height=620,
-            center={"lat": 12.3, "lon": 122.5}, map_style="carto-positron",
-            hover_name="region", hover_data={"city": True, "predicted": ":,.0f", "cases": ":,.0f",
-                                             "threshold": ":,.0f", "lat": False, "lon": False, "level": False})
-        fig.update_layout(margin=dict(l=0, r=0, t=0, b=0), legend=dict(title="Risk", y=0.98, x=0.01))
+        fig = px.choropleth_map(
+            wk, geojson=outlines, locations="region", color="pct_of_line", range_color=(0, 200),
+            # 0-70% calm, 70-100% watch (amber), 100% = outbreak line (red), 200%+ deep plum
+            color_continuous_scale=[(0, "#f6efe6"), (0.35, "#e8a33d"), (0.5, RED), (1, PLUM)],
+            opacity=0.85, zoom=4.3, height=620, center={"lat": 12.3, "lon": 122.5}, map_style="carto-positron",
+            hover_name="region", hover_data={"level": True, "predicted": ":,.0f", "cases": ":,.0f",
+                                             "threshold": ":,.0f", "pct_of_line": ":.0f", "region": False},
+            labels={"pct_of_line": "% of outbreak line", "level": "risk", "predicted": "forecast",
+                    "cases": "actual", "threshold": "outbreak line"})
+        fig.update_traces(marker_line_width=0.6, marker_line_color="white")
+        fig.update_layout(margin=dict(l=0, r=0, t=0, b=0),
+                          coloraxis_colorbar=dict(title="Forecast,<br>% of<br>outbreak<br>line", ticksuffix="%",
+                                                  tickvals=[0, 70, 100, 150, 200]))
         st.plotly_chart(fig, width="stretch")
-        st.caption("Each circle is one region, placed at its center city. Circle size = forecast cases.")
+        st.caption("Each region is coloured by its forecast compared with its own outbreak line, "
+                   "so small and large regions are comparable. Red = at the outbreak line; darker = further above.")
     with right:
         table = (wk.sort_values("predicted", ascending=False)
-                 [["region", "level", "predicted", "cases", "threshold"]]
+                 [["region", "level", "pct_of_line", "predicted", "cases", "threshold"]]
                  .rename(columns={"region": "Region", "level": "Risk", "predicted": "Forecast",
-                                  "cases": "Actual", "threshold": "Outbreak line"}))
+                                  "cases": "Actual", "threshold": "Outbreak line", "pct_of_line": "% of line"}))
         st.dataframe(table.round(0), hide_index=True, width="stretch", height=620,
                      column_config={c: st.column_config.NumberColumn(format="%d")
-                                    for c in ["Forecast", "Actual", "Outbreak line"]})
+                                    for c in ["Forecast", "Actual", "Outbreak line", "% of line"]})
 
 # ---- Region forecast -------------------------------------------------------
 with tab_region:
