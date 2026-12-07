@@ -14,14 +14,15 @@ _Last updated: 2026-12-07_
 - Class presentation delivered (both decks)
 - Reviewed two studies Kiel shared (dengue/elevation PLOS 2026: useful; Quezon City water access 2022: background only)
 - Profiled the processed dataset: all data needed for modeling is in hand
+- Feature engineering (`notebooks/02_features.ipynb` -> `data/processed/features.csv`): 4,318 rows, 43 features (2–8 week lags of cases, rain, 4-week rain, temp, distance from 29 °C, humidity; week of year), target `log_cases`, split column (train 2,516 / test 884 / 2020+ 918)
 
 ## Next up
-- Feature engineering (`notebooks/02_features.ipynb`): 2–8 week weather lags, 4-week rain, week of year, lagged cases, distance from 29 °C, target `log1p(cases)`
-- Train/test split (train 2016–2018, test 2019; 2020 separate)
 - Models: baseline, SARIMA, Random Forest, XGBoost, plus evaluation (MAE/RMSE, outbreak weeks reported as "caught X of N" as well as a rate)
 - Streamlit dashboard (forecasts + regional risk map)
 
 ## Decisions (2026-12-07)
+- Forecasting h weeks ahead uses only `_lagK` columns with K ≥ h (no peeking at the future). First 8 weeks of 2016 dropped (no case history).
+- Population density and water-access features left out: fixed per region, no weekly source.
 - DOH province data (2016–2020) confirmed as the main case source.
 - Single-week spikes stay in for the first model run.
 - Add a "distance from 29 °C" input (optimum cited in Sy, Biggs et al. 2026, PLOS NTD, doi:10.1371/journal.pntd.0014356).
