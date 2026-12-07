@@ -1,50 +1,53 @@
 # Handoff
 
-**Date:** 2026-12-07 · **Last commit:** `60f8aa4` on branch `add-features-notebook` (local, not pushed). `main` is at `54e58f4` (PRs #1 and #2 merged).
+**Date:** 2026-12-07 · **Last commit on `main`:** `8ff9131` (PRs #3 and #4 merged). This handoff is on branch `update-handoff-dec7` (local, not pushed).
 
 ## Goal
-LamokCast, a class data science project following CRISP-DM: forecast weekly dengue cases per Philippine region 2–4 weeks ahead from lagged weather. Full spec: [SPEC.md](SPEC.md). Done: Business Understanding, Data Understanding (EDA), data cleaning, two class decks (presented). Next: CRISP-DM steps 3 (model inputs) to 6.
+LamokCast, a class data science project following CRISP-DM: forecast weekly dengue cases per Philippine region 2–4 weeks ahead from lagged weather. Full spec: [SPEC.md](SPEC.md). **Defense is on 2026-12-11.** All CRISP-DM steps now have working code; what's left is deploying the dashboard and preparing for the defense.
 
 ## What was done this session
-- Checked status: both deck PRs merged; nothing changed since 5 Nov.
-- Published three private claude.ai pages for the user (not in the repo):
-  - Roadmap: https://claude.ai/artifact/CRJFuEzfB9WW6D6RtikRoR (partly outdated: still shows deck updates, work split and unconfirmed data source)
-  - Review of Kiel's two studies: https://claude.ai/artifact/XUWpqDSqZMCCxRFQ5RSK3P
-  - Data profile: https://claude.ai/artifact/LSmdSS63SAf8gzUgs62HsB
-- Switched to latest `main`, deleted local `add-class-deck` (merged; remote copy still exists), created branch `add-features-notebook`.
-- Recorded the decisions below in PROGRESS.md and committed.
+- `notebooks/02_features.ipynb`: lag features 2–8 weeks back (cases, rain, 4-week rain, temp, distance from 29 °C, humidity) + week of year; target `log_cases`; split column. Saves `data/processed/features.csv` (4,318 rows, 43 features).
+- `notebooks/03_models.ipynb`: baseline, SARIMA, Random Forest, XGBoost at 2/3/4 weeks ahead; scores on 2019 and 2020+ separately. Saves `app/predictions.csv`.
+- `app/app.py`: Streamlit dashboard. Tabs: region-boundary risk heatmap per week, region forecast chart, model scores. Sidebar: model, horizon, period.
+- Region outlines added: `data/raw/boundaries/` (faeldon/philippines-json-maps, MIT), PSGC codes in `src/regions.py`.
+- Prepared for Streamlit Community Cloud: forecasts committed in `app/predictions.csv`, `app/requirements.txt` (streamlit, pandas, numpy, plotly). Tested in a clean env.
+- Published a private explainer page for 03_models: https://claude.ai/artifact/2VMyYaj4vWf3erAhppTkMy (the user has to share it for others to open it).
+- PRs #3 (notebooks + dashboard) and #4 (cloud prep) opened and merged by the user.
 
 ## Current state
-- **Works:** `data/processed/dengue_weather_weekly.csv` (from `01_eda.ipynb`): 17 regions × 262 weeks = 4,454 rows, 2016-01-10 to 2021-01-10, no missing values. Columns: date, region, cases, rain_mm, temp_c, humidity_pct, year, month, week, covid_period. All data needed for modeling is in hand.
-- **Not started:** `notebooks/02_features.ipynb`, models, evaluation, Streamlit app (`app/` empty).
-- **Files touched:** PROGRESS.md, HANDOFF.md.
+- **Works:** all three notebooks run end to end (03 takes ~3 min); dashboard runs locally and passes AppTest for every model and period.
+- **Not done:** the actual deploy on share.streamlit.io (the user does it); defense prep.
+- **Not seen on screen:** the dashboard map colours and the explainer page layout (Playwright browser wouldn't launch). The user was asked to click through.
+- **Files touched this session:** notebooks/02_features.ipynb, notebooks/03_models.ipynb, app/app.py, app/requirements.txt, app/predictions.csv, .streamlit/config.toml, src/regions.py, data/raw/boundaries/*, README.md, CLAUDE.md, PROGRESS.md, HANDOFF.md.
+
+## Key results (2019 test year)
+| Weeks ahead | Model | MAE | Caught of 341 | False alarms |
+|---|---|---|---|---|
+| 2 | Baseline | 142.8 | 286 | 57 |
+| 2 | SARIMA | 142.7 | 281 | 56 |
+| 4 | Baseline | 237.7 | 255 | 91 |
+| 4 | XGBoost | 195.0 | 232 | 34 |
+
+Story: baseline/SARIMA reach the peak ~4 weeks late; tree models rise earlier but level off near 12–13k nationally because trees can't predict above training highs (2019 peak 23,508 vs training max 9,244). XGBoost importance: past cases ~66%, region ~12%, weather ~20% total.
 
 ## Decisions and why
-- **DOH province data (2016–2020) is confirmed** as the main case source. Mendeley is national-only.
-- **Single-week spikes stay in** for the first model run; smooth only if they visibly hurt results.
-- **Add "distance from 29 °C"** as an input: 29 °C is the optimal temperature for dengue spread, cited in Sy, Biggs et al. 2026, PLOS NTD (doi:10.1371/journal.pntd.0014356). Only 4% of region-weeks average ≥29 °C, so it mostly measures how far below.
-- **Outbreak metric:** 2019 (test) has 341 of 884 region-weeks above the region's 2016–18 90th percentile. Report "caught X of 341" as well as a rate.
-- **From the PLOS study:** reported cases can mislead by region (CAR over-reports, ARMM under-reports). Show per-region errors and flag CAR and BARMM on evaluation. Optional, lowest priority: add region elevation and population density from PSA.
-- **Quezon City water study (Alfonso 2022):** background only; never mentions dengue.
-- **Presentation is done:** no deck updates planned. **No work split:** the group works together.
+- **Lag rule:** h weeks ahead uses only `_lagK` with K ≥ h, so no future data leaks in.
+- **No population density or water features:** fixed per region, no weekly source. The user agreed.
+- **Map:** shaded by forecast as % of the region's outbreak line (so big and small regions are comparable). Negros Island Region (2024) split back into VI/VII.
+- **Deploy on Streamlit Community Cloud:** free, manual, from `main`, `app/app.py`, Python 3.12. It shows past forecasts, not live ones; say so at the defense.
+- **Data until 2026: not now.** UPRI-NOAH (github.com/UPRI-NOAH/dengue-rainfall-dataset) has DOH regional weekly cases for 2016–2019 and 2022–2025 (2020–21 missing, a few gap weeks, no license stated). Nothing exists for 2026. Recommended option if time: use 2022–2025 only as an extra test of the trained models (~2 h). The user hasn't chosen yet.
 
 ## Next steps (ordered)
-1. Build `notebooks/02_features.ipynb` on `add-features-notebook`, reading the processed CSV:
-   - weather lags 2–8 weeks per region (rain, temp, humidity), built from `data/raw/weather_daily.csv` (starts Oct 2015) so early-2016 weeks keep their weather lags
-   - 4-week rolling rain, week of year, distance from 29 °C
-   - lagged cases at least as far back as the horizon (2–4 weeks); drop early weeks without case lags
-   - target `log1p(cases)`
-2. Split: train 2016–2018 (2,652 rows), test 2019 (884), 2020–Jan 2021 reported separately (918).
-3. Models: baseline ("same as last week"), SARIMA, Random Forest, XGBoost. MAE, RMSE, outbreak weeks caught.
-4. Streamlit dashboard in `app/` (forecasts + regional risk map), local only.
-5. Ask the user before pushing or opening a PR. Optionally refresh the roadmap page.
+1. Confirm the user deployed on share.streamlit.io; help fix any build error they paste.
+2. Defense prep sheet: likely panel questions with plain answers (why the baseline wins at 2 weeks, why trees cap at 12k, lag rule/leakage, COVID handling, CAR/BARMM reporting, why no density/water features, no live forecasts).
+3. Optional, only if the user says yes: 2022–2025 extra test with UPRI-NOAH data (download untrusted, read with `python -I`; cleaning goes in `01_eda.ipynb`).
+4. Ask before pushing this handoff branch.
 
 ## Gotchas
-- Raw case CSV row 1 is HXL tags. Drop it. The raw DOH file has no patient ages (so no force-of-infection estimates); deaths column unused.
-- Raw DOH rows are not in date order (last row is Nov 2020; data runs to Jan 2021).
-- Run Python via `.venv/Scripts/python`, with `-X utf8` when printing; `-I` when reading downloaded files.
-- pandas 3: text columns show as `str`.
-- Temperature correlates most at 12+ week lags: seasonality, not cause.
-- Max weekly rain 1,351 mm (Region II, Dec 2020): outside train/test; leave it.
-- Decks: rebuild from `presentation/build/` (see git history of this file for the full recipe); close PowerPoint first.
+- `app/predictions.csv` is the only copy of the forecasts: re-run notebook 03 and commit it if the models change, or the deployed app goes stale.
+- Notebooks 02/03 were generated by scripts in the session scratchpad (now gone); edit the .ipynb directly from now on.
+- SARIMA rolling forecasts use `res.extend()` (fast, same as refiltering); fitting is once on 2016–2018.
+- The first 8 weeks of 2016 are dropped (no case history), so train has 2,516 rows, not 2,652.
+- `dist_29c` mirrors `temp_c` (almost all weeks are below 29 °C).
+- Streamlit 1.66: use `width="stretch"`, not `use_container_width`.
 - A git hook blocks Claude from merging PRs. The user clicks Merge.

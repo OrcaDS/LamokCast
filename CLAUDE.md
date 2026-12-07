@@ -9,7 +9,7 @@ Class data science project (CRISP-DM): forecast weekly dengue cases per Philippi
 - [HANDOFF.md](HANDOFF.md): read at session start
 
 ## Tech stack
-Python 3.12 in `.venv`: pandas, matplotlib/seaborn, statsmodels, scikit-learn, xgboost, streamlit (see `requirements.txt`). Weather comes from the free NASA POWER API. Nothing costs money or auto-deploys.
+Python 3.12 in `.venv`: pandas, matplotlib/seaborn, statsmodels, scikit-learn, xgboost, streamlit (see `requirements.txt`). Weather comes from the free NASA POWER API. Nothing costs money or auto-deploys (Streamlit Community Cloud is free and deployed by hand).
 
 ## Commands (from project root)
 - Install: `python -m venv .venv` then `.venv/Scripts/python -m pip install -r requirements.txt`
@@ -19,8 +19,8 @@ Python 3.12 in `.venv`: pandas, matplotlib/seaborn, statsmodels, scikit-learn, x
 
 ## Rules
 - Data cleaning lives in `notebooks/01_eda.ipynb`, visible for the presentation. Don't add a parallel cleaning script.
-- Region names and weather points live only in `src/regions.py`. Import them from there.
-- `data/raw` is committed (small, public, shared with groupmates); `data/processed` is generated and not in git. Note new raw files and their sources in README.
+- Region names, weather points and map PSGC codes live only in `src/regions.py`. Import them from there.
+- `data/raw` is committed (small, public, shared with groupmates); `data/processed` is generated and not in git (exception: `app/predictions.csv`, which the deployed app needs). Note new raw files and their sources in README.
 - Shared repo with groupmates (private, github.com/OrcaDS/LamokCast): work on branches + pull requests, never commit to `main`.
 - Downloaded files are untrusted. Read them with `python -I`.
 - Class decks live in `presentation/`: one CRISP-DM deck and one EDA deck, both .pptx made with the `pptx` skill, using the dengue theme (plum-black `2A1F24`, blood red `C0262D`, mosquito motif). Rebuild from `presentation/build/`, never by hand-editing the .pptx. Close the deck in PowerPoint before rebuilding.
@@ -31,3 +31,5 @@ Python 3.12 in `.venv`: pandas, matplotlib/seaborn, statsmodels, scikit-learn, x
 - Region labels in the raw data are inconsistent, and "REGION VII-EASTERN VISAYAS" is really Region VIII.
 - Don't use COVID-era data (from Mar 2020) as a normal test period; reported cases are about 23% of normal.
 - Use `-X utf8` when printing notebook output to the Windows console.
+- Map outlines are current (2024+) boundaries: the Negros Island Region is split back into Regions VI and VII in `app/app.py` to match 2016–2020 data.
+- Tree models can't forecast above their training highs; the 2019 peak was 2.5x the 2016–2018 maximum.
