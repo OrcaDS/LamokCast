@@ -45,4 +45,16 @@ REGION_POINTS = {  # region: (city, lat, lon)
     "BARMM": ("Cotabato City", 7.2236, 124.2464),
 }
 
-assert set(RAW_TO_REGION.values()) == set(REGION_POINTS), "region lists out of sync"
+# PSGC region codes used in data/raw/boundaries/ph_regions.json (map outlines).
+# That file also has the Negros Island Region (1800000000, created 2024); the dashboard
+# splits it back into Region VI (Negros Occidental) and Region VII (Negros Oriental, Siquijor).
+REGION_PSGC = {
+    "Region I": 100000000, "Region II": 200000000, "Region III": 300000000,
+    "Region IV-A": 400000000, "Region V": 500000000, "Region VI": 600000000,
+    "Region VII": 700000000, "Region VIII": 800000000, "Region IX": 900000000,
+    "Region X": 1000000000, "Region XI": 1100000000, "Region XII": 1200000000,
+    "NCR": 1300000000, "CAR": 1400000000, "Region XIII": 1600000000,
+    "Region IV-B": 1700000000, "BARMM": 1900000000,
+}
+
+assert set(RAW_TO_REGION.values()) == set(REGION_POINTS) == set(REGION_PSGC), "region lists out of sync"

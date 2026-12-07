@@ -28,6 +28,9 @@ Use Python 3.12 (the versions in `requirements.txt` are tested on it).
 ```
 python src/fetch_weather.py              # NASA POWER daily weather, one city per region
 jupyter notebook notebooks/01_eda.ipynb  # cleaning + merge (saves data/processed/), then EDA
+jupyter notebook notebooks/02_features.ipynb  # lag features + split (saves features.csv)
+jupyter notebook notebooks/03_models.ipynb    # 4 models + scores (saves predictions.csv, ~3 min)
+streamlit run app/app.py                      # dashboard in the browser (needs predictions.csv)
 ```
 
 ## Data
@@ -41,6 +44,7 @@ These are in `data/raw/` (small, public sources, committed so everyone has the s
 | `diseases_2017_2023.xlsx` | [Mendeley: Philippine Epidemiological Data](https://data.mendeley.com/datasets/v98325dpxv/1) (national, 19 diseases) | not used yet |
 | `ph_dengue_regional_monthly_2016_2020.csv` | Kaggle "Dengue Cases in the Philippines" 2016–2020, via [GitHub mirror](https://raw.githubusercontent.com/GabrielPLeite/DATASETS/main/ph_dengue_cases2016-2020.csv) | backup (monthly) |
 | `weather_daily.csv` | made by `src/fetch_weather.py` | |
+| `boundaries/ph_regions.json`, `boundaries/ph_nir_provinces.json` | [faeldon/philippines-json-maps](https://github.com/faeldon/philippines-json-maps) (PSA/NAMRIA boundaries, MIT), low-res region and Negros Island Region province outlines | dashboard map |
 
 The Mendeley datasets in the spec are national totals only, so regional forecasting uses the DOH
 province-level data summed to regions.

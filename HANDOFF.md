@@ -1,54 +1,50 @@
 # Handoff
 
-**Date:** 2026-11-05 · **Last commit:** see `git log` on branch `add-class-deck` (pushed; PR #2 open). `main` is at `6278419` (PR #1 merged).
+**Date:** 2026-12-07 · **Last commit:** `60f8aa4` on branch `add-features-notebook` (local, not pushed). `main` is at `54e58f4` (PRs #1 and #2 merged).
 
 ## Goal
-LamokCast, a class data science project following CRISP-DM: forecast weekly dengue cases per Philippine region 2–4 weeks ahead from lagged weather. Full spec: [SPEC.md](SPEC.md). Done so far: Business Understanding, Data Understanding (EDA), the cleaning part of Data Preparation, and two class slide decks.
+LamokCast, a class data science project following CRISP-DM: forecast weekly dengue cases per Philippine region 2–4 weeks ahead from lagged weather. Full spec: [SPEC.md](SPEC.md). Done: Business Understanding, Data Understanding (EDA), data cleaning, two class decks (presented). Next: CRISP-DM steps 3 (model inputs) to 6.
 
-## What was done
-- Earlier: scaffold, raw data, `src/regions.py`, `src/fetch_weather.py`, and `notebooks/01_eda.ipynb` (cleaning + EDA → `data/processed/dengue_weather_weekly.csv`).
-- This session: two class decks in `presentation/`, both with a dengue theme (plum-black and blood red, mosquito motif), native PowerPoint charts from the processed CSV, speaker notes, and the group names on the title slide:
-  - `LamokCast_CRISP-DM.pptx` (14 slides): all six CRISP-DM steps; steps 4–6 are marked "Planned" with no results. Merged in PR #1.
-  - `LamokCast_EDA.pptx` (15 slides): walks through `01_eda.ipynb`. In PR #2, open and mergeable.
-- Installed on the PC (winget): LibreOffice 26.8 and Poppler 25.07, used for previewing slides as images.
+## What was done this session
+- Checked status: both deck PRs merged; nothing changed since 5 Nov.
+- Published three private claude.ai pages for the user (not in the repo):
+  - Roadmap: https://claude.ai/artifact/CRJFuEzfB9WW6D6RtikRoR (partly outdated: still shows deck updates, work split and unconfirmed data source)
+  - Review of Kiel's two studies: https://claude.ai/artifact/XUWpqDSqZMCCxRFQ5RSK3P
+  - Data profile: https://claude.ai/artifact/LSmdSS63SAf8gzUgs62HsB
+- Switched to latest `main`, deleted local `add-class-deck` (merged; remote copy still exists), created branch `add-features-notebook`.
+- Recorded the decisions below in PROGRESS.md and committed.
 
 ## Current state
-- **Works:** both decks build, pass the pptx skill's `validate.py`, and were visually checked.
-- **Committed in PR #2:** the EDA deck, the deck build scripts in `presentation/build/`, and these handoff notes. The working copy is on branch `add-class-deck`.
-- **Not started:** lag features, modeling, evaluation, the Streamlit app (`app/` is empty).
+- **Works:** `data/processed/dengue_weather_weekly.csv` (from `01_eda.ipynb`): 17 regions × 262 weeks = 4,454 rows, 2016-01-10 to 2021-01-10, no missing values. Columns: date, region, cases, rain_mm, temp_c, humidity_pct, year, month, week, covid_period. All data needed for modeling is in hand.
+- **Not started:** `notebooks/02_features.ipynb`, models, evaluation, Streamlit app (`app/` empty).
+- **Files touched:** PROGRESS.md, HANDOFF.md.
 
 ## Decisions and why
-- **Main case data is the DOH EpiDengue weekly data by province, summed to regions.** The Mendeley datasets are national-only, so they are used only as a cross-check. The range is 2016–2020. The user hasn't explicitly approved this switch yet.
-- **Fake zeros:** a province-week 0 is treated as missing when nearby weeks (±4) have a median of 5 or more. That flagged 525 zeros. Gaps are filled by linear interpolation (836 province-weeks, 2.5%).
-- **Region I weather point is Dagupan**, because San Fernando LU shares a NASA POWER grid cell with Baguio.
-- **Weekly weather:** rain is summed, temperature and humidity averaged, over `W-SUN` weeks.
-- **EDA style:** simple Kaggle-style notebook; cleaning stays inside the notebook.
-- **Decks:** made as .pptx with the anthropic `pptx` skill (pptxgenjs). Two separate decks, one for CRISP-DM and one for EDA, as the user asked. They share three slides (cleaning, seasonality, regions). Group names (LN, FN): Gemoya, Kurt · Panes, Lawrence · Sumayang, Kiel Maveric.
-- **Rain lag:** the deck uses the notebook's method (Spearman, per region, pre-COVID, averaged). Rain peaks at 5 weeks, correlation 0.23.
+- **DOH province data (2016–2020) is confirmed** as the main case source. Mendeley is national-only.
+- **Single-week spikes stay in** for the first model run; smooth only if they visibly hurt results.
+- **Add "distance from 29 °C"** as an input: 29 °C is the optimal temperature for dengue spread, cited in Sy, Biggs et al. 2026, PLOS NTD (doi:10.1371/journal.pntd.0014356). Only 4% of region-weeks average ≥29 °C, so it mostly measures how far below.
+- **Outbreak metric:** 2019 (test) has 341 of 884 region-weeks above the region's 2016–18 90th percentile. Report "caught X of 341" as well as a rate.
+- **From the PLOS study:** reported cases can mislead by region (CAR over-reports, ARMM under-reports). Show per-region errors and flag CAR and BARMM on evaluation. Optional, lowest priority: add region elevation and population density from PSA.
+- **Quezon City water study (Alfonso 2022):** background only; never mentions dengue.
+- **Presentation is done:** no deck updates planned. **No work split:** the group works together.
 
 ## Next steps (ordered)
-1. User merges PR #2 (EDA deck). Then `git checkout main && git pull`.
-2. Data Preparation for modeling in `notebooks/02_*.ipynb`:
-   - weather lags at 2–8 weeks
-   - 4-week rolling rain
-   - week of year
-   - lagged cases (at least as far back as the forecast horizon)
+1. Build `notebooks/02_features.ipynb` on `add-features-notebook`, reading the processed CSV:
+   - weather lags 2–8 weeks per region (rain, temp, humidity), built from `data/raw/weather_daily.csv` (starts Oct 2015) so early-2016 weeks keep their weather lags
+   - 4-week rolling rain, week of year, distance from 29 °C
+   - lagged cases at least as far back as the horizon (2–4 weeks); drop early weeks without case lags
    - target `log1p(cases)`
-3. Splits: train 2016–2018, test 2019; report 2020 separately.
-4. Models: baseline, SARIMA, Random Forest, XGBoost. Measure MAE and RMSE, plus outbreak weeks caught (above the region's 2016–2018 90th percentile).
-5. Streamlit dashboard in `app/`.
-6. Once results exist, update the CRISP-DM deck's "Planned" slides 10–13.
+2. Split: train 2016–2018 (2,652 rows), test 2019 (884), 2020–Jan 2021 reported separately (918).
+3. Models: baseline ("same as last week"), SARIMA, Random Forest, XGBoost. MAE, RMSE, outbreak weeks caught.
+4. Streamlit dashboard in `app/` (forecasts + regional risk map), local only.
+5. Ask the user before pushing or opening a PR. Optionally refresh the roadmap page.
 
 ## Gotchas
-- Raw case CSV row 1 is HXL tags. Drop it.
-- Run Python via `.venv/Scripts/python`, with `-X utf8` when printing notebook output.
+- Raw case CSV row 1 is HXL tags. Drop it. The raw DOH file has no patient ages (so no force-of-infection estimates); deaths column unused.
+- Raw DOH rows are not in date order (last row is Nov 2020; data runs to Jan 2021).
+- Run Python via `.venv/Scripts/python`, with `-X utf8` when printing; `-I` when reading downloaded files.
 - pandas 3: text columns show as `str`.
-- Single-week spikes (Region IX Aug 2019, VII Sep 2017, X 2017–18) are probably reporting backlogs and aren't handled yet.
-- Temperature correlates most at 12+ week lags. That is seasonality, not cause.
-- **Rebuilding the decks:** in `presentation/build/`, run `npm install`. Then run with `PPTX_SKILL=<pptx skill dir>` and `NODE_PATH=./node_modules`:
-  - CRISP-DM deck: `node build_deck.js <out.pptx>`
-  - EDA deck: make `build_eda.js` from the head of `build_deck.js` (everything before `(async () => {`, with the footer text changed to "Exploratory Data Analysis") followed by `eda_body.js`, then `node build_eda.js <out.pptx>`.
-  - Close the deck in PowerPoint first, or the write fails with EBUSY.
-- Previewing slides: `"C:/Program Files/LibreOffice/program/soffice.exe" --headless --convert-to pdf`, then Poppler's `pdftoppm` (under `%LOCALAPPDATA%/Microsoft/WinGet/Packages/oschwartz10612.Poppler_*/.../Library/bin/`). The skill's `soffice.py` wrapper assumes Linux.
-- pptxgenjs table `margin` is in inches here; `[0, 8, 0, 8]` wrecked the tables.
+- Temperature correlates most at 12+ week lags: seasonality, not cause.
+- Max weekly rain 1,351 mm (Region II, Dec 2020): outside train/test; leave it.
+- Decks: rebuild from `presentation/build/` (see git history of this file for the full recipe); close PowerPoint first.
 - A git hook blocks Claude from merging PRs. The user clicks Merge.
