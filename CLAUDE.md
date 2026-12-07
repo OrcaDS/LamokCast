@@ -14,7 +14,8 @@ Python 3.12 in `.venv`: pandas, matplotlib/seaborn, statsmodels, scikit-learn, x
 ## Commands (from project root)
 - Install: `python -m venv .venv` then `.venv/Scripts/python -m pip install -r requirements.txt`
 - Weather: `.venv/Scripts/python src/fetch_weather.py` (skips the download if `data/raw/weather_daily.csv` exists)
-- Run the EDA notebook: `cd notebooks && ../.venv/Scripts/jupyter nbconvert --to notebook --execute --inplace 01_eda.ipynb`
+- Run a notebook (01_eda, 02_features, 03_models in order): `cd notebooks && ../.venv/Scripts/jupyter nbconvert --to notebook --execute --inplace 01_eda.ipynb`
+- Dashboard: `.venv/Scripts/streamlit run app/app.py` (reads `data/processed/predictions.csv`)
 
 ## Rules
 - Data cleaning lives in `notebooks/01_eda.ipynb`, visible for the presentation. Don't add a parallel cleaning script.

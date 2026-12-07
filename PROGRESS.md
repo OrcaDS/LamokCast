@@ -16,10 +16,11 @@ _Last updated: 2026-12-07_
 - Profiled the processed dataset: all data needed for modeling is in hand
 - Feature engineering (`notebooks/02_features.ipynb` -> `data/processed/features.csv`): 4,318 rows, 43 features (2–8 week lags of cases, rain, 4-week rain, temp, distance from 29 °C, humidity; week of year), target `log_cases`, split column (train 2,516 / test 884 / 2020+ 918)
 - Models and evaluation (`notebooks/03_models.ipynb` -> `data/processed/predictions.csv`): baseline, SARIMA, Random Forest, XGBoost at 2/3/4 weeks ahead. 2019 at 4 weeks: XGBoost MAE 195 vs baseline 238, 34 vs 91 false alarms, but caught 232 vs 255 of 341 outbreak weeks (tree models can't forecast above training highs, and 2019 was a record). At 2 weeks the baseline is as good as anything.
+- Streamlit dashboard (`app/app.py`): risk map per week, region forecast chart vs baseline, model score table; choose model, horizon and period
+- Explainer page for 03_models: https://claude.ai/artifact/2VMyYaj4vWf3erAhppTkMy
 
 ## Next up
-
-- Streamlit dashboard (forecasts + regional risk map)
+- Prepare for the defense on 2026-12-11
 
 ## Decisions (2026-12-07)
 - Forecasting h weeks ahead uses only `_lagK` columns with K ≥ h (no peeking at the future). First 8 weeks of 2016 dropped (no case history).
