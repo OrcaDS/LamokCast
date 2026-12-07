@@ -199,6 +199,28 @@ with tab_about:
     st.caption("Known limits: CAR may over-report and BARMM under-report dengue (2026 PLOS study); "
                "weather is from one point per region, not the whole region.")
 
+    st.markdown("##### Features the models use, and why")
+    st.markdown("""
+| Feature | What it is | Why we use it |
+|---|---|---|
+| **Past cases** | Cases in the region 2–8 weeks before | An outbreak that has started tends to keep going: the strongest clue about future cases |
+| **Rain** | Total rain in one week, 2–8 weeks before | Rain fills containers and puddles where *Aedes* mosquitoes lay eggs |
+| **Rain, 4-week total** | Rain over the last 4 weeks, 2–8 weeks before | Breeding water builds up over several weeks, so one wet month matters more than one wet day |
+| **Temperature** | Average temperature, 2–8 weeks before | Warmth speeds up mosquito growth and how fast the virus develops inside the mosquito |
+| **Distance from 29&nbsp;°C** | How far the temperature is from 29 °C | 29 °C is about the best temperature for dengue spread (Sy, Biggs et al. 2026, PLOS NTD) |
+| **Humidity** | Average humidity, 2–8 weeks before | Mosquitoes live longer in humid air, so they have more time to spread the virus |
+| **Week of the year** | 1–53 | Dengue has a season: cases peak in the rainy months, July–September |
+| **Region** | Which of the 17 regions | Regions differ in population and usual case levels (tree models only) |
+""")
+    st.markdown(
+        "- **Why 2–8 weeks back?** Rain and heat take weeks to turn into cases: eggs become biting mosquitoes, the "
+        "virus grows inside the mosquito, then inside a person before they get sick and are reported. "
+        "A forecast **h weeks ahead** may only use values at least h weeks old, so it never sees the future.\n"
+        "- **Target:** the models predict log(cases + 1) and turn it back into cases. A few huge outbreak weeks make "
+        "raw counts very skewed, and the log lets big and small regions be modelled together.\n"
+        "- **Left out:** population density and water supply. They hardly change from week to week and have no "
+        "weekly source; the region feature already covers fixed differences between regions.")
+
     st.subheader("What drives the forecast? (SHAP)")
     s = shap_imp[shap_imp["horizon"] == horizon]
     groups = s.groupby("group")["mean_abs_shap"].sum().sort_values()
