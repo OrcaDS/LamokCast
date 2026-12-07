@@ -1,163 +1,163 @@
 horizon,feature,group,mean_abs_shap
-2,region_BARMM,Region,0.004669233
-2,region_CAR,Region,0.003347645
-2,region_NCR,Region,0.00013861881
-2,region_Region I,Region,0.0007539364
-2,region_Region II,Region,0.00031992438
-2,region_Region III,Region,0.0009485436
-2,region_Region IV-A,Region,0.00013816028
-2,region_Region IV-B,Region,0.008438442
-2,region_Region IX,Region,0.00041728737
-2,region_Region V,Region,0.0006683666
-2,region_Region VI,Region,0.0005081297
-2,region_Region VII,Region,0.0010505478
-2,region_Region VIII,Region,0.00055451
-2,region_Region X,Region,0.000610552
-2,region_Region XI,Region,0.0068422016
-2,region_Region XII,Region,0.00070687535
-2,region_Region XIII,Region,0.0011948168
-2,week,Season (week of year),0.07512389
-2,rain_mm_lag2,Rain,0.009720137
-2,rain_mm_lag3,Rain,0.009394618
-2,rain_mm_lag4,Rain,0.010720712
-2,rain_mm_lag5,Rain,0.0084636
-2,rain_mm_lag6,Rain,0.005603454
-2,rain_mm_lag7,Rain,0.009078631
-2,rain_mm_lag8,Rain,0.010787949
-2,rain_4wk_lag2,Rain,0.01804628
-2,rain_4wk_lag3,Rain,0.0036375884
-2,rain_4wk_lag4,Rain,0.0053597135
-2,rain_4wk_lag5,Rain,0.0050039585
-2,rain_4wk_lag6,Rain,0.009930259
-2,rain_4wk_lag7,Rain,0.008637978
-2,rain_4wk_lag8,Rain,0.026894625
-2,temp_c_lag2,Temperature,0.005932196
-2,temp_c_lag3,Temperature,0.009542041
-2,temp_c_lag4,Temperature,0.009368073
-2,temp_c_lag5,Temperature,0.0093868235
-2,temp_c_lag6,Temperature,0.008239488
-2,temp_c_lag7,Temperature,0.012358733
-2,temp_c_lag8,Temperature,0.017814195
-2,dist_29c_lag2,Temperature,0.0036037248
-2,dist_29c_lag3,Temperature,0.0038960427
-2,dist_29c_lag4,Temperature,0.0041220663
-2,dist_29c_lag5,Temperature,0.0052687475
-2,dist_29c_lag6,Temperature,0.0010548334
-2,dist_29c_lag7,Temperature,0.0036185624
-2,dist_29c_lag8,Temperature,0.0030345973
-2,humidity_pct_lag2,Humidity,0.014592062
-2,humidity_pct_lag3,Humidity,0.0032759141
-2,humidity_pct_lag4,Humidity,0.0037573392
-2,humidity_pct_lag5,Humidity,0.0053491513
-2,humidity_pct_lag6,Humidity,0.008057715
-2,humidity_pct_lag7,Humidity,0.00915033
-2,humidity_pct_lag8,Humidity,0.020470843
-2,cases_lag2,Past cases,0.67430127
-2,cases_lag3,Past cases,0.16726837
-2,cases_lag4,Past cases,0.058995545
-2,cases_lag5,Past cases,0.019848
-2,cases_lag6,Past cases,0.010647819
-2,cases_lag7,Past cases,0.0105344355
-2,cases_lag8,Past cases,0.014283178
-3,region_BARMM,Region,0.009587692
-3,region_CAR,Region,0.0074903225
-3,region_NCR,Region,0.0003835082
-3,region_Region I,Region,0.002091615
-3,region_Region II,Region,0.0005682299
-3,region_Region III,Region,0.002508366
-3,region_Region IV-A,Region,5.721479e-05
-3,region_Region IV-B,Region,0.011896712
-3,region_Region IX,Region,0.0009207716
-3,region_Region V,Region,0.0017423269
-3,region_Region VI,Region,0.00075432286
-3,region_Region VII,Region,0.0007821474
-3,region_Region VIII,Region,0.0020516333
-3,region_Region X,Region,0.00072217063
-3,region_Region XI,Region,0.00804183
-3,region_Region XII,Region,0.0013374583
-3,region_Region XIII,Region,0.0027986648
-3,week,Season (week of year),0.10581507
-3,rain_mm_lag3,Rain,0.011242364
-3,rain_mm_lag4,Rain,0.020546328
-3,rain_mm_lag5,Rain,0.012040175
-3,rain_mm_lag6,Rain,0.0065491493
-3,rain_mm_lag7,Rain,0.008547147
-3,rain_mm_lag8,Rain,0.013116005
-3,rain_4wk_lag3,Rain,0.010945314
-3,rain_4wk_lag4,Rain,0.00665886
-3,rain_4wk_lag5,Rain,0.008629137
-3,rain_4wk_lag6,Rain,0.007851366
-3,rain_4wk_lag7,Rain,0.008458875
-3,rain_4wk_lag8,Rain,0.035861596
-3,temp_c_lag3,Temperature,0.011476885
-3,temp_c_lag4,Temperature,0.0076516257
-3,temp_c_lag5,Temperature,0.0046449057
-3,temp_c_lag6,Temperature,0.008283883
-3,temp_c_lag7,Temperature,0.018697584
-3,temp_c_lag8,Temperature,0.024999853
-3,dist_29c_lag3,Temperature,0.004566273
-3,dist_29c_lag4,Temperature,0.0050623645
-3,dist_29c_lag5,Temperature,0.004822056
-3,dist_29c_lag6,Temperature,0.0070382766
-3,dist_29c_lag7,Temperature,0.010455924
-3,dist_29c_lag8,Temperature,0.0050183814
-3,humidity_pct_lag3,Humidity,0.017161768
-3,humidity_pct_lag4,Humidity,0.006372435
-3,humidity_pct_lag5,Humidity,0.0034869313
-3,humidity_pct_lag6,Humidity,0.009003008
-3,humidity_pct_lag7,Humidity,0.016110523
-3,humidity_pct_lag8,Humidity,0.026642773
-3,cases_lag3,Past cases,0.6481906
-3,cases_lag4,Past cases,0.17124504
-3,cases_lag5,Past cases,0.08099546
-3,cases_lag6,Past cases,0.010168711
-3,cases_lag7,Past cases,0.011017247
-3,cases_lag8,Past cases,0.02842656
-4,region_BARMM,Region,0.01667898
-4,region_CAR,Region,0.010756989
-4,region_NCR,Region,0.0012097717
-4,region_Region I,Region,0.0022686683
-4,region_Region II,Region,0.0014320782
-4,region_Region III,Region,0.0045463364
-4,region_Region IV-A,Region,7.45129e-05
-4,region_Region IV-B,Region,0.017455958
-4,region_Region IX,Region,0.0009841989
-4,region_Region V,Region,0.0046806117
-4,region_Region VI,Region,0.0010755282
-4,region_Region VII,Region,0.0009674428
-4,region_Region VIII,Region,0.0027449043
-4,region_Region X,Region,0.00093425286
-4,region_Region XI,Region,0.013687492
-4,region_Region XII,Region,0.002801234
-4,region_Region XIII,Region,0.0033394706
-4,week,Season (week of year),0.14064819
-4,rain_mm_lag4,Rain,0.025739968
-4,rain_mm_lag5,Rain,0.014595848
-4,rain_mm_lag6,Rain,0.010625781
-4,rain_mm_lag7,Rain,0.01729043
-4,rain_mm_lag8,Rain,0.016622137
-4,rain_4wk_lag4,Rain,0.013131385
-4,rain_4wk_lag5,Rain,0.005708828
-4,rain_4wk_lag6,Rain,0.009630678
-4,rain_4wk_lag7,Rain,0.0051335674
-4,rain_4wk_lag8,Rain,0.040606447
-4,temp_c_lag4,Temperature,0.012576091
-4,temp_c_lag5,Temperature,0.007923958
-4,temp_c_lag6,Temperature,0.009053416
-4,temp_c_lag7,Temperature,0.020223064
-4,temp_c_lag8,Temperature,0.044528794
-4,dist_29c_lag4,Temperature,0.0058709225
-4,dist_29c_lag5,Temperature,0.0059323744
-4,dist_29c_lag6,Temperature,0.0040253187
-4,dist_29c_lag7,Temperature,0.01899793
-4,dist_29c_lag8,Temperature,0.010724877
-4,humidity_pct_lag4,Humidity,0.017082956
-4,humidity_pct_lag5,Humidity,0.0035241249
-4,humidity_pct_lag6,Humidity,0.0077057555
-4,humidity_pct_lag7,Humidity,0.012673492
-4,humidity_pct_lag8,Humidity,0.03051826
-4,cases_lag4,Past cases,0.6287926
-4,cases_lag5,Past cases,0.22814901
-4,cases_lag6,Past cases,0.021649156
-4,cases_lag7,Past cases,0.009835559
-4,cases_lag8,Past cases,0.026366878
+2,region_BARMM,Region,0.003934623
+2,region_CAR,Region,0.0014868478
+2,region_NCR,Region,0.0002082355
+2,region_Region I,Region,0.00018620172
+2,region_Region II,Region,0.00024018245
+2,region_Region III,Region,0.0007554023
+2,region_Region IV-A,Region,0.00011969821
+2,region_Region IV-B,Region,0.0053186663
+2,region_Region IX,Region,0.0004920266
+2,region_Region V,Region,0.0017615521
+2,region_Region VI,Region,0.0005609226
+2,region_Region VII,Region,0.0018410112
+2,region_Region VIII,Region,0.00092967623
+2,region_Region X,Region,0.0005459897
+2,region_Region XI,Region,0.004231882
+2,region_Region XII,Region,0.0004730351
+2,region_Region XIII,Region,0.0015766711
+2,week,Season (week of year),0.10321638
+2,rain_mm_lag2,Rain,0.018975498
+2,rain_mm_lag3,Rain,0.0152318245
+2,rain_mm_lag4,Rain,0.009155206
+2,rain_mm_lag5,Rain,0.010437336
+2,rain_mm_lag6,Rain,0.007608316
+2,rain_mm_lag7,Rain,0.008753867
+2,rain_mm_lag8,Rain,0.009652067
+2,rain_4wk_lag2,Rain,0.008981226
+2,rain_4wk_lag3,Rain,0.0032612523
+2,rain_4wk_lag4,Rain,0.0045413934
+2,rain_4wk_lag5,Rain,0.0038794675
+2,rain_4wk_lag6,Rain,0.011866154
+2,rain_4wk_lag7,Rain,0.010923262
+2,rain_4wk_lag8,Rain,0.022038339
+2,temp_c_lag2,Temperature,0.0038539108
+2,temp_c_lag3,Temperature,0.011511304
+2,temp_c_lag4,Temperature,0.0078587355
+2,temp_c_lag5,Temperature,0.010564056
+2,temp_c_lag6,Temperature,0.0038587316
+2,temp_c_lag7,Temperature,0.0034706339
+2,temp_c_lag8,Temperature,0.014879205
+2,dist_29c_lag2,Temperature,0.0054426333
+2,dist_29c_lag3,Temperature,0.0031509942
+2,dist_29c_lag4,Temperature,0.0033714436
+2,dist_29c_lag5,Temperature,0.006474783
+2,dist_29c_lag6,Temperature,0.0027275495
+2,dist_29c_lag7,Temperature,0.0034936217
+2,dist_29c_lag8,Temperature,0.0027166025
+2,humidity_pct_lag2,Humidity,0.0151247075
+2,humidity_pct_lag3,Humidity,0.0075932434
+2,humidity_pct_lag4,Humidity,0.0046139043
+2,humidity_pct_lag5,Humidity,0.004135306
+2,humidity_pct_lag6,Humidity,0.0098420475
+2,humidity_pct_lag7,Humidity,0.01125517
+2,humidity_pct_lag8,Humidity,0.022527324
+2,cases_lag2,Past cases,0.13813925
+2,cases_lag3,Past cases,0.03989128
+2,cases_lag4,Past cases,0.031156609
+2,cases_lag5,Past cases,0.028123537
+2,cases_lag6,Past cases,0.015436615
+2,cases_lag7,Past cases,0.014941584
+2,cases_lag8,Past cases,0.0065860893
+3,region_BARMM,Region,0.0065132026
+3,region_CAR,Region,0.0027992085
+3,region_NCR,Region,0.00029016123
+3,region_Region I,Region,0.000669077
+3,region_Region II,Region,0.00060947577
+3,region_Region III,Region,0.0026359688
+3,region_Region IV-A,Region,0.00025823983
+3,region_Region IV-B,Region,0.006243076
+3,region_Region IX,Region,0.001195966
+3,region_Region V,Region,0.0023515837
+3,region_Region VI,Region,0.0007488361
+3,region_Region VII,Region,0.0027548545
+3,region_Region VIII,Region,0.0012321465
+3,region_Region X,Region,0.00051101216
+3,region_Region XI,Region,0.005253367
+3,region_Region XII,Region,0.0009292807
+3,region_Region XIII,Region,0.0037325004
+3,week,Season (week of year),0.15292014
+3,rain_mm_lag3,Rain,0.014807084
+3,rain_mm_lag4,Rain,0.026177842
+3,rain_mm_lag5,Rain,0.012560157
+3,rain_mm_lag6,Rain,0.0067768903
+3,rain_mm_lag7,Rain,0.009650773
+3,rain_mm_lag8,Rain,0.01862499
+3,rain_4wk_lag3,Rain,0.01111699
+3,rain_4wk_lag4,Rain,0.0056426637
+3,rain_4wk_lag5,Rain,0.0064120996
+3,rain_4wk_lag6,Rain,0.011081834
+3,rain_4wk_lag7,Rain,0.014498933
+3,rain_4wk_lag8,Rain,0.03809421
+3,temp_c_lag3,Temperature,0.014363427
+3,temp_c_lag4,Temperature,0.009419562
+3,temp_c_lag5,Temperature,0.0031637726
+3,temp_c_lag6,Temperature,0.0053548855
+3,temp_c_lag7,Temperature,0.007706295
+3,temp_c_lag8,Temperature,0.014497218
+3,dist_29c_lag3,Temperature,0.0043759556
+3,dist_29c_lag4,Temperature,0.0068401108
+3,dist_29c_lag5,Temperature,0.0036648626
+3,dist_29c_lag6,Temperature,0.011219315
+3,dist_29c_lag7,Temperature,0.011847517
+3,dist_29c_lag8,Temperature,0.0051955422
+3,humidity_pct_lag3,Humidity,0.014736061
+3,humidity_pct_lag4,Humidity,0.0068272925
+3,humidity_pct_lag5,Humidity,0.0038922487
+3,humidity_pct_lag6,Humidity,0.0064556203
+3,humidity_pct_lag7,Humidity,0.012919332
+3,humidity_pct_lag8,Humidity,0.030342385
+3,cases_lag3,Past cases,0.17140177
+3,cases_lag4,Past cases,0.07177054
+3,cases_lag5,Past cases,0.034041528
+3,cases_lag6,Past cases,0.014183207
+3,cases_lag7,Past cases,0.011800485
+3,cases_lag8,Past cases,0.022465909
+4,region_BARMM,Region,0.01184695
+4,region_CAR,Region,0.0069879354
+4,region_NCR,Region,0.0023188784
+4,region_Region I,Region,0.0013825767
+4,region_Region II,Region,0.0009987392
+4,region_Region III,Region,0.0059324135
+4,region_Region IV-A,Region,0.00018180406
+4,region_Region IV-B,Region,0.010775139
+4,region_Region IX,Region,0.0014342851
+4,region_Region V,Region,0.0060317437
+4,region_Region VI,Region,0.0015472501
+4,region_Region VII,Region,0.0017456899
+4,region_Region VIII,Region,0.00311302
+4,region_Region X,Region,0.0009224832
+4,region_Region XI,Region,0.0098147625
+4,region_Region XII,Region,0.0026772246
+4,region_Region XIII,Region,0.003731576
+4,week,Season (week of year),0.18093774
+4,rain_mm_lag4,Rain,0.029147815
+4,rain_mm_lag5,Rain,0.019756636
+4,rain_mm_lag6,Rain,0.01028931
+4,rain_mm_lag7,Rain,0.014280481
+4,rain_mm_lag8,Rain,0.0096758
+4,rain_4wk_lag4,Rain,0.01241413
+4,rain_4wk_lag5,Rain,0.004797859
+4,rain_4wk_lag6,Rain,0.012054026
+4,rain_4wk_lag7,Rain,0.005552538
+4,rain_4wk_lag8,Rain,0.052145712
+4,temp_c_lag4,Temperature,0.0125245275
+4,temp_c_lag5,Temperature,0.009691286
+4,temp_c_lag6,Temperature,0.0067349277
+4,temp_c_lag7,Temperature,0.012284345
+4,temp_c_lag8,Temperature,0.035157405
+4,dist_29c_lag4,Temperature,0.0065078633
+4,dist_29c_lag5,Temperature,0.0026454173
+4,dist_29c_lag6,Temperature,0.0032492853
+4,dist_29c_lag7,Temperature,0.019830864
+4,dist_29c_lag8,Temperature,0.010287324
+4,humidity_pct_lag4,Humidity,0.017006079
+4,humidity_pct_lag5,Humidity,0.0035523972
+4,humidity_pct_lag6,Humidity,0.005365258
+4,humidity_pct_lag7,Humidity,0.014531442
+4,humidity_pct_lag8,Humidity,0.020953264
+4,cases_lag4,Past cases,0.1677132
+4,cases_lag5,Past cases,0.07015671
+4,cases_lag6,Past cases,0.022340557
+4,cases_lag7,Past cases,0.011731583
+4,cases_lag8,Past cases,0.03728411
