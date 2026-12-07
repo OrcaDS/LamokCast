@@ -1,7 +1,7 @@
 """LamokCast dashboard: dengue forecasts and regional risk map.
 
 Run from the project root:  .venv/Scripts/streamlit run app/app.py
-Reads data/processed/predictions.csv (made by notebooks/03_models.ipynb).
+Reads app/predictions.csv (made by notebooks/03_models.ipynb; kept in git so Streamlit Cloud can run it).
 """
 import json
 import sys
@@ -26,7 +26,7 @@ st.set_page_config(page_title="LamokCast", page_icon="🦟", layout="wide")
 
 @st.cache_data
 def load():
-    p = pd.read_csv(ROOT / "data/processed/predictions.csv", parse_dates=["date"])
+    p = pd.read_csv(ROOT / "app/predictions.csv", parse_dates=["date"])
     ratio = p["predicted"] / p["threshold"]
     p["level"] = np.select([ratio >= 1, ratio >= 0.7], ["Outbreak", "Watch"], "Normal")
     p["pct_of_line"] = 100 * ratio
