@@ -11,3 +11,4 @@ data/processed/*
 # Office lock files and deck build packages
 ~$*
 node_modules/
+.playwright-mcp/
