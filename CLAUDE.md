@@ -15,7 +15,7 @@ Python 3.12 in `.venv`: pandas, matplotlib/seaborn, statsmodels, scikit-learn, x
 - Install: `python -m venv .venv` then `.venv/Scripts/python -m pip install -r requirements.txt`
 - Weather: `.venv/Scripts/python src/fetch_weather.py` (skips the download if `data/raw/weather_daily.csv` exists)
 - Run a notebook (01_eda, 02_features, 03_models in order): `cd notebooks && ../.venv/Scripts/jupyter nbconvert --to notebook --execute --inplace 01_eda.ipynb`
-- Dashboard: `.venv/Scripts/streamlit run app/app.py` (reads `app/predictions.csv`, committed so Streamlit Community Cloud can run it; rerun notebook 03 and commit it when models change). Deployed manually from `main` on share.streamlit.io; `app/requirements.txt` lists only the dashboard's packages
+- Dashboard: `.venv/Scripts/streamlit run app/app.py` (reads `app/predictions.csv`, `shap_importance.csv`, `national_weekly.csv`, `data_profile.csv`, all made by notebook 03 and committed so Streamlit Community Cloud can run it; rerun notebook 03 and commit them when models change). Deployed manually from `main` on share.streamlit.io; `app/requirements.txt` lists only the dashboard's packages
 
 ## Rules
 - Data cleaning lives in `notebooks/01_eda.ipynb`, visible for the presentation. Don't add a parallel cleaning script.
@@ -33,3 +33,4 @@ Python 3.12 in `.venv`: pandas, matplotlib/seaborn, statsmodels, scikit-learn, x
 - Use `-X utf8` when printing notebook output to the Windows console.
 - Map outlines are current (2024+) boundaries: the Negros Island Region is split back into Regions VI and VII in `app/app.py` to match 2016–2020 data.
 - Tree models can't forecast above their training highs; the 2019 peak was 2.5x the 2016–2018 maximum.
+- The risk map is a Streamlit custom component (`app/risk_map.js`, `app/risk_map.css`): all weeks go to the browser so colours fade without reruns. `shap` is notebook-only; keep it out of `app/requirements.txt`.
