@@ -216,8 +216,10 @@ with tab_about:
         "- **Why 2–8 weeks back?** Rain and heat take weeks to turn into cases: eggs become biting mosquitoes, the "
         "virus grows inside the mosquito, then inside a person before they get sick and are reported. "
         "A forecast **h weeks ahead** may only use values at least h weeks old, so it never sees the future.\n"
-        "- **Target:** the models predict log(cases + 1) and turn it back into cases. A few huge outbreak weeks make "
-        "raw counts very skewed, and the log lets big and small regions be modelled together.\n"
+        "- **Target:** cases are put on a log scale, log(cases + 1). A few huge outbreak weeks make raw counts very "
+        "skewed, and the log lets big and small regions be modelled together. Random Forest and XGBoost predict the "
+        "**change** from the latest known week, not the count itself: tree models can't forecast above their "
+        "training highs, and 2019 peaked at 2.5× the 2016–2018 high. A change has no such ceiling.\n"
         "- **Left out:** population density and water supply. They hardly change from week to week and have no "
         "weekly source; the region feature already covers fixed differences between regions.")
 
@@ -228,7 +230,7 @@ with tab_about:
     weather = share[["Rain", "Temperature", "Humidity"]].sum()
     st.markdown(
         f"**SHAP** splits every XGBoost forecast into one piece per feature: how much that feature pushed the "
-        f"forecast up or down. Averaged over 2019, for forecasts **{horizon} weeks ahead**, past cases give "
+        f"forecast of the change in cases up or down. Averaged over 2019, for forecasts **{horizon} weeks ahead**, past cases give "
         f"**{share['Past cases']:.0f}%** of the push and weather (rain, temperature, humidity) "
         f"**{weather:.0f}%**. Change the horizon in the sidebar to compare.")
     left, right = st.columns(2)
@@ -246,7 +248,7 @@ with tab_about:
                       yaxis=dict(categoryorder="array", categoryarray=top["feature"].iloc[::-1].tolist()))
     right.plotly_chart(fig, width="stretch")
     st.caption("SHAP is shown for XGBoost, whatever model is picked in the sidebar. "
-               "Past cases matter most because dengue waves build up over weeks; weather adds the early warning.")
+               "Past cases tell the model where the wave stands; season and weather say whether it will grow or fade.")
 
 # ---- Risk map --------------------------------------------------------------
 with tab_map:
